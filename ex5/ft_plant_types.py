@@ -1,5 +1,5 @@
 class Plant:
-    def __init__(self, _name: str, _height: int, _age: int) -> None:
+    def __init__(self, _name: str, _height: float, _age: int) -> None:
         if (_height < 0):
             print(f"{_name}: Error, height can't be negative")
             return
@@ -9,7 +9,10 @@ class Plant:
         self._name = _name.capitalize()
         self._height = _height
         self._age = _age
-        self._daily_growth_rate = _height / _age
+        if 0 in (_height, _age):
+            self._daily_growth_rate = 0.5
+        else:
+            self._daily_growth_rate = _height / _age
         self._last_h = self._daily_growth_rate * (_age - 7)
         self._day = 1
         print(f"Created: {_name}: {self._height:.1f}cm, {self._age} days old")
@@ -45,10 +48,17 @@ class Plant:
         print(f"Age updated: {self._age} days")
         self._daily_growth_rate = self._height / self._age
 
+
 class Flower(Plant):
-    def __init__(self, _name: str, _height: int, _age: int, _color: str) -> None:
+    def __init__(
+        self,
+        _name: str,
+        _height: float,
+        _age: int,
+        color: str
+    ) -> None:
         super().__init__(_name, _height, _age)
-        self._color = _color
+        self.color = color
         self._bloom_status = False
 
     def bloom(self) -> None:
@@ -59,39 +69,57 @@ class Flower(Plant):
         if (self._day % 7 == 0):
             print(f"Growth this week: {self._height - self._last_h:.1f}cm")
             self._last_h = self._height
-        print(f" Color: {self._color}")
-        if (self._bloom_status == False):
+        print(f" Color: {self.color}")
+        if (self._bloom_status is False):
             print(f" {self._name} has not bloomed yet")
         else:
             print(f" {self._name} is blooming beautifully!")
 
+
 class Tree(Plant):
-    def __init__(self, _name: str, _height: int, _age: int, _trunk_diameter: int) -> None:
+    def __init__(
+        self,
+        _name: str,
+        _height: float,
+        _age: int,
+        _trunk_diameter: int
+    ) -> None:
         super().__init__(_name, _height, _age)
         self._trunk_diameter = _trunk_diameter
-    
+
     def show(self) -> None:
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
         print(f" Trunk diameter: {self._trunk_diameter}cm")
         if (self._day % 7 == 0):
             print(f"Growth this week: {self._height - self._last_h:.1f}cm")
             self._last_h = self._height
-        
+
     def produce_shade(self) -> None:
-        print(f"Tree {self._name} now produces a shade of {self._height:.1f}cm long and {self._trunk_diameter:.1f} wide.")
+        print(
+            f"Tree {self._name} now produces a shade of "
+            f"{self._height:.1f}cm long and "
+            f"{self._trunk_diameter:.1f} wide."
+        )
+
 
 class Vegetable(Plant):
-    def __init__(self, _name: str, _height: int, _age: int, _harvest_season: str) -> None:
+    def __init__(
+        self,
+        _name: str,
+        _height: float,
+        _age: int,
+        _harvest_season: str
+    ) -> None:
         super().__init__(_name, _height, _age)
         self._harvest_season = _harvest_season
         self._nutritional_value = 0
 
     def grow(self) -> None:
-            self._height += self._daily_growth_rate
-            self._day += 1
-            self._age += 1
-            self._nutritional_value += 1
-            
+        self._height += self._daily_growth_rate
+        self._day += 1
+        self._age += 1
+        self._nutritional_value += 1
+
     def show(self) -> None:
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
         print(f" Harvest season: {self._harvest_season}")

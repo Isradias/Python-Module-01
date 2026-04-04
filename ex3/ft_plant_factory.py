@@ -1,20 +1,22 @@
 class Plant:
-    def __init__(self, name: str, height: int, age: int):
+    def __init__(self, name: str, height: float, age: int):
         self.name = name
         self._height = height
         self._age = age
-        self.daily_growth_rate = height / age
+        if 0 in (height, age):
+            self.daily_growth_rate = 0.5
+        else:
+            self.daily_growth_rate = height / age
         self.last_height = height
         self.day = 1
-        print(f"Created: {name.capitalize()}: {self._height:.1f}cm, {self._age} days old")
-    
+        print(f"Created: {name}: {self._height:.1f}cm, {self._age} days old")
+
     def show(self):
         print(f"== Day {self.day} ==")
-        print(f"{self.name.capitalize()}: {self._height:.1f}cm, {self._age} days old")
+        print(f"{self.name}: {self._height:.1f}cm, {self._age} days old")
         if (self.day % 7 == 0):
             print(f"Growth this week: {self._height - self.last_height:.1f}cm")
             self.last_height = self._height
-
 
     def grow(self):
         self._height += self.daily_growth_rate
