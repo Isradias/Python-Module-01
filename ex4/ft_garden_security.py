@@ -21,9 +21,11 @@ class Plant:
             print(f"Growth this week: {self._height - self._last_h:.1f}cm")
             self._last_h = self._height
 
-    def grow(self) -> None:
-        self._height += self._daily_growth_rate
-        self._day += 1
+    def grow(self):
+        self._height += self.daily_growth_rate
+
+    def age(self):
+        self.day += 1
         self._age += 1
 
     def set_height(self, new_height) -> None:
