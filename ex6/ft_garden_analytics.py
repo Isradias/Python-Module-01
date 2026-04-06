@@ -150,7 +150,7 @@ class Tree(Plant):
     ) -> None:
         super().__init__(_name, _height, _age)
         self.trunk_diameter = trunk_diameter
-        self.status = Tree.Status()
+        self.status: Tree.Status = Tree.Status()
 
     def show(self) -> None:
         self.status.increment_show()

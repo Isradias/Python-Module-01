@@ -11,7 +11,7 @@ class Plant:
 if __name__ == "__main__":
     rose = Plant("rose", 25, 30)
     sunflower = Plant("sunflower", 80, 45)
-    cactus = Plant("cactus", 15, 60)
+    cactus = Plant("cactus", 15, 120)
     print("=== Garden Plant Registry ===")
     rose.show()
     sunflower.show()

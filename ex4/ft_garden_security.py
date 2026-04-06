@@ -2,10 +2,10 @@ class Plant:
     def __init__(self, _name: str, _height: float, _age: int) -> None:
         if (_height < 0):
             print(f"{_name}: Error, height can't be negative")
-            return
+            _height = 0
         if (_age < 0):
             print(f"{_name}: Error, age can't be negative")
-            return
+            _age = 0
         self._name = _name.capitalize()
         self._height = _height
         self._age = _age
@@ -14,21 +14,15 @@ class Plant:
         else:
             self._daily_growth_rate = _height / _age
         self._last_h = self._daily_growth_rate * (_age - 7)
-        self._day = 1
         print(f"Created: {_name}: {self._height:.1f}cm, {self._age} days old")
 
     def show(self) -> None:
-        print(f"== Day {self._day} ==")
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
-        if (self._day % 7 == 0):
-            print(f"Growth this week: {self._height - self._last_h:.1f}cm")
-            self._last_h = self._height
 
     def grow(self):
         self._height += self.daily_growth_rate
 
     def age(self):
-        self.day += 1
         self._age += 1
 
     def set_height(self, new_height) -> None:
@@ -61,3 +55,5 @@ if __name__ == "__main__":
     rose.set_age(-30)
     print("")
     rose.show()
+    sunflower = Plant("sunflower", -1, 7)
+    sunflower.show()
